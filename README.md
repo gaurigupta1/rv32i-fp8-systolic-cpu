@@ -1,5 +1,4 @@
-# rv32i-fp8-systolic-cpu
-5-Stage RISC-V CPU with FP8 Systolic Array Accelerator
+# 5-Stage RISC-V CPU with FP8 Systolic Array Accelerator
 
 A 5-stage pipelined RV32I processor written in Verilog, extended with a custom MATMUL instruction that offloads 3×3 matrix multiplication to an FP8 systolic array. Synthesized in Xilinx Vivado and running on a Digilent Basys 3 (Artix-7) FPGA, with single-cycle stepping and a 7-segment writeback display for on-board debug.
 
