@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1440" viewBox="0 0 2400 1440">
+<defs>
+<marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="ah-ctrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+<marker id="ah-wb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="ah-redir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="ah-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+<marker id="ah-valid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1440" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<text x="30" y="48" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" text-anchor="start" fill="#0f172a">5-Stage RISC-V CPU with FP8 Systolic Array Accelerator</text>
+<text x="30" y="78" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#475569">Datapath and control  ·  RV32I (25 instructions) + custom MATMUL  ·  Verilog  ·  Basys 3 (Artix-7)</text>
+<rect x="20" y="292" width="2360" height="768" rx="14" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="205" y="302" width="175" height="34" rx="17" fill="#e0e7ff" stroke="#c7d2fe" stroke-width="1"/>
+<text x="292.5" y="325" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="800">IF</tspan><tspan font-weight="400" fill="#475569">  Instruction Fetch</tspan></text>
+<rect x="486" y="302" width="214" height="34" rx="17" fill="#e0e7ff" stroke="#c7d2fe" stroke-width="1"/>
+<text x="593.0" y="325" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="800">ID</tspan><tspan font-weight="400" fill="#475569">  Instruction Decode</tspan></text>
+<rect x="1010" y="302" width="240" height="34" rx="17" fill="#e0e7ff" stroke="#c7d2fe" stroke-width="1"/>
+<text x="1130.0" y="325" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="800">EX</tspan><tspan font-weight="400" fill="#475569">  Execute</tspan></text>
+<rect x="1590" y="302" width="210" height="34" rx="17" fill="#e0e7ff" stroke="#c7d2fe" stroke-width="1"/>
+<text x="1695.0" y="325" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="800">MEM</tspan><tspan font-weight="400" fill="#475569">  Memory Access</tspan></text>
+<rect x="2050" y="302" width="230" height="34" rx="17" fill="#e0e7ff" stroke="#c7d2fe" stroke-width="1"/>
+<text x="2165.0" y="325" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="800">WB</tspan><tspan font-weight="400" fill="#475569">  Writeback</tspan></text>
+<rect x="480" y="108" width="420" height="156" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="690.0" y="164.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">RAW Dependency Check</text>
+<text x="690.0" y="188.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#475569">ID rs1 / rs2 (when used)  vs.  rd in EX · MEM · WB</text>
+<text x="690.0" y="205.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#475569">hazard when valid &amp; reg_write &amp; rd ≠ x0</text>
+<text x="690.0" y="223.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#475569">no forwarding: hold until producer writes back</text>
+<text x="890" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="end" fill="#ea580c">dependency_check.v</text>
+<rect x="1010" y="108" width="700" height="156" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1028" y="134" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#0f172a">Pipeline Control</text>
+<text x="1172" y="134" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#475569">(priority order)</text>
+<text x="1700" y="134" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="end" fill="#ea580c">pipeline_control.v</text>
+<circle cx="1036" cy="158" r="9" fill="#ea580c"/>
+<text x="1036" y="162" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="1054" y="162" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#0f172a">MATMUL in EX</text>
+<text x="1186" y="162" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">hold IF/ID/EX, bubble EX/MEM, start once MEM+WB drain, mem_sel=1 while busy</text>
+<circle cx="1036" cy="184" r="9" fill="#ea580c"/>
+<text x="1036" y="188" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="1054" y="188" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#0f172a">Redirect in EX</text>
+<text x="1186" y="188" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">branch/jump resolved: load redirect_pc, flush IF/ID + ID/EX</text>
+<circle cx="1036" cy="210" r="9" fill="#ea580c"/>
+<text x="1036" y="214" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="1054" y="214" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#0f172a">RAW hazard</text>
+<text x="1186" y="214" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">raw_stall: hold PC + IF/ID, inject bubble into ID/EX</text>
+<circle cx="1036" cy="236" r="9" fill="#ea580c"/>
+<text x="1036" y="240" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="1054" y="240" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#0f172a">Branch/jump in ID</text>
+<text x="1186" y="240" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">pause fetch, flush IF/ID so no wrong-path instruction enters</text>
+<polyline points="900,186 1008,186" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-ctrl)"/>
+<text x="954" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" text-anchor="middle" fill="#ea580c">raw_stall</text>
+<rect x="1730" y="108" width="650" height="156" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="1748" y="134" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#0f172a">Instruction Set</text>
+<text x="2370" y="134" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="end" fill="#64748b">decode_stage.v</text>
+<text x="1748" y="160" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">R-type</text>
+<text x="1850" y="160" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">ADD SUB AND OR XOR SLL SRL SRA</text>
+<text x="1748" y="181" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">I-type</text>
+<text x="1850" y="181" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">ADDI ANDI ORI XORI SLLI SRLI SRAI</text>
+<text x="1748" y="202" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">Mem / Jump</text>
+<text x="1850" y="202" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">LW SW  ·  JAL JALR</text>
+<text x="1748" y="223" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">Branch</text>
+<text x="1850" y="223" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">BEQ BNE BLT BGE BLTU BGEU</text>
+<text x="1748" y="244" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#475569">Custom</text>
+<text x="1850" y="244" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" text-anchor="start" fill="#7c3aed">MATMUL rd, rs1, rs2   opcode 0001011 (custom-0)</text>
+<polyline points="1330,264 1330,282" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="160,282 1535,282" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="437,282 437,348" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<text x="445" y="304" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#ea580c">stall · flush</text>
+<polyline points="957,282 957,348" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<text x="965" y="304" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#ea580c">stall · flush</text>
+<polyline points="1537,282 1537,348" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<text x="1545" y="304" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#ea580c">flush</text>
+<text x="1997" y="342" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#475569" font-style="italic">always advances</text>
+<rect x="400" y="350" width="74" height="622" rx="7" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>
+<text x="437.0" y="372" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#ffffff">IF/ID</text>
+<text x="437.0" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">valid</text>
+<text x="437.0" y="614" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">instr</text>
+<text x="437.0" y="904" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc</text>
+<text x="437.0" y="966" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc+4</text>
+<rect x="920" y="350" width="74" height="622" rx="7" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>
+<text x="957.0" y="372" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#ffffff">ID/EX</text>
+<text x="957.0" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">valid</text>
+<text x="957.0" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">ctrl</text>
+<text x="957.0" y="629" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">rs1_data</text>
+<text x="957.0" y="679" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">rs2_data</text>
+<text x="957.0" y="754" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">imm</text>
+<text x="957.0" y="809" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">rd</text>
+<text x="957.0" y="904" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc</text>
+<text x="957.0" y="966" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc+4</text>
+<rect x="1500" y="350" width="74" height="622" rx="7" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>
+<text x="1537.0" y="372" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#ffffff">EX/MEM</text>
+<text x="1537.0" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">valid</text>
+<text x="1537.0" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">ctrl</text>
+<text x="1537.0" y="679" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">alu_result</text>
+<text x="1537.0" y="784" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">store_data</text>
+<text x="1537.0" y="809" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">rd</text>
+<text x="1537.0" y="966" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc+4</text>
+<rect x="1960" y="350" width="74" height="622" rx="7" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>
+<text x="1997.0" y="372" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#ffffff">MEM/WB</text>
+<text x="1997.0" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">valid</text>
+<text x="1997.0" y="436" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">ctrl</text>
+<text x="1997.0" y="574" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">alu_result</text>
+<text x="1997.0" y="704" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">read_data</text>
+<text x="1997.0" y="809" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">rd</text>
+<text x="1997.0" y="966" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" fill="#cbd5e1">pc+4</text>
+<polyline points="390,405 398,405" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah-valid)"/>
+<text x="330" y="409" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">1'b1</text>
+<polyline points="474,405 918,405" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah-valid)"/>
+<polyline points="994,405 1498,405" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah-valid)"/>
+<polyline points="1574,405 1958,405" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah-valid)"/>
+<polyline points="994,432 1498,432" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<polyline points="1574,432 1958,432" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<polygon points="62,838 92,856.56 92,935.44 62,954" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="77.0" y="896.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 77.0 896.0)" dominant-baseline="middle">next PC</text>
+<rect x="118" y="872" width="84" height="56" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+<text x="160" y="897" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#0f172a">PC</text>
+<text x="160" y="916" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="middle" fill="#475569">32-bit</text>
+<polyline points="92,896 116,896" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<rect x="250" y="562" width="132" height="140" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="316.0" y="603.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Instruction</text>
+<text x="316.0" y="625.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">Memory</text>
+<text x="316.0" y="642.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">256 × 32</text>
+<text x="316.0" y="658.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">program.hex</text>
+<text x="316.0" y="675.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">addr = pc[9:2]</text>
+<polyline points="202,900 398,900" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="222" cy="900" r="3.6" fill="#334155"/>
+<polyline points="222,900 222,640 248,640" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<rect x="272" y="782" width="52" height="46" rx="23" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="298" y="810" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#0f172a">+4</text>
+<circle cx="222" cy="805" r="3.6" fill="#334155"/>
+<polyline points="222,805 270,805" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="324,805 348,805 348,962 398,962" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="348" cy="805" r="3.6" fill="#334155"/>
+<polyline points="348,805 348,760 40,760 40,860 60,860" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="1060,942 1060,986 28,986 28,930 60,930" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-redir)"/>
+<text x="480" y="980" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#dc2626">redirect_pc → next-PC mux</text>
+<text x="64" y="832" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#ea580c">sel: ex_redirect</text>
+<polyline points="382,610 398,610" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="160,282 160,868" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="160,282 160,868" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<text x="168" y="852" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#ea580c">en = !pc_stall | redirect</text>
+<polyline points="474,610 500,610" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="500,470 500,805" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="500" cy="610" r="3.6" fill="#334155"/>
+<rect x="530" y="384" width="236" height="182" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="648.0" y="438.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Instruction Decoder</text>
+<text x="648.0" y="460.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">opcode · funct3 · funct7</text>
+<text x="648.0" y="477.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">→ alu_op, alu_src, reg_write,</text>
+<text x="648.0" y="493.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">mem_read, mem_write, wb_sel,</text>
+<text x="648.0" y="510.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">branch, branch_type, jal, jalr,</text>
+<text x="648.0" y="526.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">matmul, use_rs1, use_rs2</text>
+<polyline points="500,470 528,470" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="500" cy="470" r="3.6" fill="#334155"/>
+<polyline points="766,432 918,432" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<polyline points="712,384 712,266" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="712,384 712,266" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah-ctrl)"/>
+<text x="720" y="360" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#ea580c">rs1, rs2, use_rs1/2</text>
+<rect x="560" y="588" width="220" height="124" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="670.0" y="629.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Register File</text>
+<text x="670.0" y="652.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">32 × 32  ·  2R / 1W</text>
+<text x="670.0" y="668.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">x0 hardwired to 0</text>
+<text x="670.0" y="685.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">reset clears all</text>
+<polyline points="500,625 558,625" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="500,690 558,690" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="500" cy="625" r="3.6" fill="#334155"/>
+<circle cx="500" cy="690" r="3.6" fill="#334155"/>
+<text x="506" y="619" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">[19:15]</text>
+<text x="506" y="684" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">[24:20]</text>
+<polyline points="780,625 918,625" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="780,675 918,675" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="790" y="619" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">rs1_data</text>
+<text x="790" y="669" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">rs2_data</text>
+<rect x="560" y="726" width="140" height="50" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="630.0" y="746.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Imm Gen</text>
+<text x="630.0" y="768.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="middle" fill="#475569">I · S · B · J · shamt</text>
+<polyline points="500,750 558,750" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="500" cy="750" r="3.6" fill="#334155"/>
+<polyline points="700,750 918,750" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="790" y="744" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">imm (sign-ext)</text>
+<polyline points="500,805 918,805" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="510" y="799" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">rd = instr[11:7]</text>
+<polyline points="474,900 918,900" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="474,962 918,962" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="994,625 1178,625" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="994,675 1088,675" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="994,750 1088,750" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polygon points="1090,650 1120,669.84 1120,754.16 1090,774" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1105.0" y="712.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 1105.0 712.0)" dominant-baseline="middle">alu_src</text>
+<text x="1080" y="669" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">0</text>
+<text x="1080" y="744" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">1</text>
+<polyline points="1120,712 1150,712 1150,725 1178,725" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polygon points="1180,600 1272,640 1272,710 1180,750 1180,695 1198,675 1180,655" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="1234" y="670" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#0f172a">ALU</text>
+<text x="1234" y="688" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="middle" fill="#475569">32-bit</text>
+<text x="1290" y="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">ADD SUB AND OR</text>
+<text x="1290" y="713" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">XOR SLL SRL SRA</text>
+<polyline points="1272,675 1498,675" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1290" y="669" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">alu_result</text>
+<polyline points="1105,432 1105,660" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1105,432 1105,660" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah-ctrl)"/>
+<text x="1112" y="470" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#ea580c">alu_src</text>
+<polyline points="1226,432 1226,618" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1226,432 1226,618" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah-ctrl)"/>
+<text x="1233" y="470" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#ea580c">alu_op</text>
+<circle cx="1040" cy="675" r="3.6" fill="#334155"/>
+<polyline points="1040,675 1040,834" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1040,675 1040,834" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="1040" cy="780" r="3.6" fill="#334155"/>
+<polyline points="1040,780 1498,780" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1320" y="774" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">store_data = rs2</text>
+<polyline points="994,805 1498,805" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="1066" cy="750" r="3.6" fill="#334155"/>
+<polyline points="1066,750 1066,834" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1066,750 1066,834" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="1162,625 1162,834" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1162,625 1162,834" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="1162" cy="625" r="3.6" fill="#334155"/>
+<rect x="1020" y="836" width="290" height="106" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1165" y="858" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Branch &amp; Jump Unit</text>
+<text x="1165" y="878" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#475569">rs1 vs rs2: EQ NE LT GE LTU GEU</text>
+<text x="1165" y="895" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#475569">target = pc + imm</text>
+<text x="1165" y="912" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#475569">JALR: (rs1 + imm) &amp; ~1</text>
+<text x="1165" y="929" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="middle" fill="#475569">not taken → pc+4</text>
+<polyline points="994,900 1018,900" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<circle cx="1280" cy="962" r="3.6" fill="#334155"/>
+<polyline points="1280,962 1280,944" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="994,962 1498,962" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1318" y="868" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#ea580c">ex_redirect</text>
+<text x="1318" y="882" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#ea580c">→ pipeline control</text>
+<text x="1318" y="900" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">branch, branch_type,</text>
+<text x="1318" y="913" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">jal, jalr from ctrl</text>
+<circle cx="1604" cy="675" r="3.6" fill="#334155"/>
+<polyline points="1574,675 1648,675" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="1604,675 1604,570 1958,570" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1700" y="564" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">alu_result</text>
+<polyline points="1574,780 1648,780" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1590" y="691" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">addr</text>
+<text x="1590" y="774" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">wdata</text>
+<polygon points="1650,640 1684,664.96 1684,771.04 1650,796" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1667.0" y="718.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 1667.0 718.0)" dominant-baseline="middle">mem_sel</text>
+<text x="1730" y="782" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#7c3aed">mem_sel 0: pipe · 1: MATMUL</text>
+<polyline points="1668,432 1668,642" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1668,432 1668,642" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah-ctrl)"/>
+<text x="1676" y="470" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#ea580c">mem_read / mem_write</text>
+<polyline points="1684,718 1726,718" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<rect x="1728" y="630" width="176" height="136" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="1816.0" y="677.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Data Memory</text>
+<text x="1816.0" y="700.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">256 × 32</text>
+<text x="1816.0" y="716.75" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">word addr = addr[9:2]</text>
+<text x="1816.0" y="733.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#475569">async read · sync write</text>
+<polyline points="1904,700 1958,700" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="1907" y="694" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#475569">rdata</text>
+<polyline points="1574,805 1958,805" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="1574,962 1958,962" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="1380,1086 1380,1024 1667,1024 1667,798" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1380,1086 1380,1024 1667,1024 1667,798" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1690" y="1019" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#7c3aed">addr · wdata · read · write  (MATMUL)</text>
+<circle cx="1944" cy="700" r="3.6" fill="#334155"/>
+<polyline points="1944,700 1944,1040 1400,1040 1400,1084" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="1944,700 1944,1040 1400,1040 1400,1084" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1700" y="1054" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#7c3aed">read_data → MATMUL</text>
+<polygon points="2132,540 2170,579.04 2170,744.96 2132,784" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="2151.0" y="662.0" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" transform="rotate(-90 2151.0 662.0)" dominant-baseline="middle">wb_sel</text>
+<text x="2124" y="565" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end" fill="#475569">00</text>
+<text x="2124" y="635" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end" fill="#475569">01</text>
+<text x="2124" y="705" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end" fill="#475569">10</text>
+<text x="2124" y="755" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="end" fill="#475569">11</text>
+<polyline points="2034,570 2130,570" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="2034,700 2080,700 2080,640 2130,640" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<polyline points="2034,962 2100,962 2100,710 2130,710" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="2034,962 2100,962 2100,710 2130,710" fill="none" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="2084" y="765" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" text-anchor="middle" fill="#7c3aed">1</text>
+<polyline points="2094,760 2130,760" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="2084" y="782" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="middle" fill="#7c3aed">MATMUL</text>
+<polyline points="2151,432 2151,546" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#ah-ctrl)"/>
+<text x="2158" y="470" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#ea580c">wb_sel</text>
+<text x="2040" y="565" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="start" fill="#475569">ALU</text>
+<text x="2040" y="635" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="start" fill="#475569">MEM</text>
+<text x="2104" y="742" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="start" fill="#475569">PC+4</text>
+<polyline points="2170,662 2230,662" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="2230" cy="662" r="3.6" fill="#15803d"/>
+<polyline points="2230,662 2260,662" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-wb)"/>
+<polyline points="2230,662 2230,1006" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="2230,662 2230,1006" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="2034,805 2206,805 2206,1006" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="2034,805 2206,805 2206,1006" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="2206" cy="1006" r="3.6" fill="#15803d"/>
+<circle cx="2230" cy="1006" r="3.6" fill="#15803d"/>
+<text x="2176" y="652" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#15803d">write_data</text>
+<polyline points="2230,1006 740,1006 740,714" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="2230,1006 740,1006 740,714" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-wb)"/>
+<text x="1000" y="1021" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#15803d">register write port:  write_data · rd · we = valid &amp; reg_write &amp; rd ≠ x0</text>
+<rect x="2262" y="610" width="112" height="104" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="2318.0" y="649.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">WB Capture</text>
+<text x="2318.0" y="671.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">→ 7-seg</text>
+<text x="2318.0" y="687.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#475569">→ LEDs</text>
+<rect x="1000" y="1072" width="1380" height="352" rx="14" fill="#fdfcff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="1020" y="1100" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" text-anchor="start" fill="#7c3aed">MATMUL Accelerator</text>
+<text x="1222" y="1100" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#475569">custom instruction → 3×3 FP8 systolic array</text>
+<polyline points="957,972 957,1150 1028,1150" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="957,972 957,1150 1028,1150" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="950" y="1176" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">rs1_data</text>
+<text x="950" y="1190" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">= base</text>
+<text x="950" y="1210" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">rs2[5:0]</text>
+<text x="950" y="1224" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">= bias</text>
+<rect x="1030" y="1112" width="404" height="298" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1046" y="1136" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#0f172a">MATMUL Wrapper FSM</text>
+<text x="1422" y="1136" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">matmul_wrapper.v</text>
+<rect x="1046" y="1150" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1087.0" y="1166" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">IDLE</text>
+<polyline points="1128,1169 1142,1169" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1144" y="1150" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1185.0" y="1166" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">LOAD_A</text>
+<text x="1185.0" y="1181" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">×9 words</text>
+<polyline points="1226,1169 1240,1169" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1242" y="1150" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1283.0" y="1166" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">LOAD_B</text>
+<text x="1283.0" y="1181" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">×9 words</text>
+<polyline points="1324,1169 1338,1169" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1340" y="1150" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1381.0" y="1166" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">START</text>
+<rect x="1144" y="1204" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1185.0" y="1220" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">WAIT</text>
+<text x="1185.0" y="1235" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">×7 cycles</text>
+<polyline points="1226,1223 1240,1223" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1242" y="1204" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1283.0" y="1220" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">STORE_C</text>
+<text x="1283.0" y="1235" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">×9 words</text>
+<polyline points="1324,1223 1338,1223" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1340" y="1204" width="82" height="38" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1381.0" y="1220" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">DONE</text>
+<polyline points="1381.0,1188 1381.0,1196 1185.0,1196 1185.0,1202" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1422,1223 1434,1223 1434,1146 1087.0,1146 1087.0,1148" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#ah-acc)"/>
+<text x="1046" y="1268" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">Data-memory layout (1 FP8 value per word, row-major)</text>
+<text x="1046" y="1288" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="start" fill="#7c3aed">base + 0</text>
+<text x="1132" y="1288" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#475569">A  (9 words, read)</text>
+<text x="1046" y="1306" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="start" fill="#7c3aed">base + 36</text>
+<text x="1132" y="1306" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#475569">B  (9 words, read)</text>
+<text x="1046" y="1324" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="start" fill="#7c3aed">base + 72</text>
+<text x="1132" y="1324" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#475569">C = A × B  (9 words, written)</text>
+<text x="1046" y="1352" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="start" fill="#475569">A / B / C buffers: 9 × 8-bit each</text>
+<text x="1046" y="1372" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="start" fill="#ea580c">start ← pipeline control</text>
+<text x="1046" y="1390" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="start" fill="#ea580c">busy, done → pipeline control</text>
+<text x="1046" y="1404" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start" fill="#0f172a"></text>
+<polyline points="1434,1250 1488,1250" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1488,1290 1436,1290" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1440" y="1244" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="start" fill="#7c3aed">A, B</text>
+<text x="1440" y="1306" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="start" fill="#7c3aed">C, done</text>
+<rect x="1490" y="1112" width="372" height="298" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1506" y="1136" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#0f172a">3×3 Systolic Array</text>
+<text x="1852" y="1136" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">matrix.v</text>
+<rect x="1586" y="1176" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1619.0" y="1194" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE00</text>
+<text x="1619.0" y="1209" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c00</text>
+<polyline points="1652,1197.0 1678,1197.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1619.0,1218 1619.0,1238" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1680" y="1176" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1713.0" y="1194" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE01</text>
+<text x="1713.0" y="1209" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c01</text>
+<polyline points="1746,1197.0 1772,1197.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1713.0,1218 1713.0,1238" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1774" y="1176" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1807.0" y="1194" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE02</text>
+<text x="1807.0" y="1209" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c02</text>
+<polyline points="1807.0,1218 1807.0,1238" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1586" y="1240" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1619.0" y="1258" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE10</text>
+<text x="1619.0" y="1273" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c10</text>
+<polyline points="1652,1261.0 1678,1261.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1619.0,1282 1619.0,1302" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1680" y="1240" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1713.0" y="1258" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE11</text>
+<text x="1713.0" y="1273" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c11</text>
+<polyline points="1746,1261.0 1772,1261.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="1713.0,1282 1713.0,1302" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1774" y="1240" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1807.0" y="1258" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE12</text>
+<text x="1807.0" y="1273" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c12</text>
+<polyline points="1807.0,1282 1807.0,1302" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1586" y="1304" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1619.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE20</text>
+<text x="1619.0" y="1337" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c20</text>
+<polyline points="1652,1325.0 1678,1325.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1680" y="1304" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1713.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE21</text>
+<text x="1713.0" y="1337" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c21</text>
+<polyline points="1746,1325.0 1772,1325.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<rect x="1774" y="1304" width="66" height="42" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="1807.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">PE22</text>
+<text x="1807.0" y="1337" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">c22</text>
+<polyline points="1556,1197.0 1584,1197.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1552" y="1201.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="end" fill="#7c3aed">A row 0</text>
+<polyline points="1556,1261.0 1584,1261.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1552" y="1265.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="end" fill="#7c3aed">A row 1 +1</text>
+<polyline points="1556,1325.0 1584,1325.0" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1552" y="1329.0" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="end" fill="#7c3aed">A row 2 +2</text>
+<polyline points="1619.0,1158 1619.0,1174" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1619.0" y="1154" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="middle" fill="#7c3aed">B col 0</text>
+<polyline points="1713.0,1158 1713.0,1174" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1713.0" y="1154" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="middle" fill="#7c3aed">B col 1 +1</text>
+<polyline points="1807.0,1158 1807.0,1174" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1807.0" y="1154" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" text-anchor="middle" fill="#7c3aed">B col 2 +2</text>
+<text x="1676" y="1384" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#475569">output-stationary  ·  inputs skewed 1 cycle per row/col</text>
+<text x="1676" y="1401" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#7c3aed">27 FP8 MACs in 7 compute cycles</text>
+<rect x="1880" y="1112" width="490" height="298" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1896" y="1136" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#0f172a">Processing Element</text>
+<text x="2360" y="1136" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end" fill="#7c3aed">processing_element.v</text>
+<rect x="1950" y="1160" width="92" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1996.0" y="1178.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">CF8Mul</text>
+<text x="1996.0" y="1199.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#475569">a × b</text>
+<rect x="2078" y="1160" width="92" height="46" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="2124.0" y="1178.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">CF8Add</text>
+<text x="2124.0" y="1199.5" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#475569">acc + p</text>
+<rect x="2206" y="1162" width="64" height="42" rx="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+<text x="2238" y="1181" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="800" text-anchor="middle" fill="#0f172a">acc</text>
+<text x="2238" y="1196" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">8-bit</text>
+<polyline points="1922,1174 1948,1174" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1918" y="1171" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="end" fill="#7c3aed">a_in</text>
+<polyline points="1922,1192 1948,1192" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="1918" y="1199" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="end" fill="#7c3aed">b_in</text>
+<polyline points="2042,1183 2076,1183" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="2052" y="1177" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#7c3aed">p</text>
+<polyline points="2170,1183 2204,1183" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<polyline points="2270,1183 2290,1183 2290,1222 2124,1222 2124,1208" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#ah-acc)"/>
+<text x="2300" y="1187" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="start" fill="#7c3aed">→ c</text>
+<text x="1900" y="1240" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="start" fill="#475569">a_in → a_out (right)  ·  b_in → b_out (down), registered</text>
+<text x="1892" y="1270" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="start" fill="#0f172a">Custom FP8 format</text>
+<rect x="1892" y="1280" width="36" height="28" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1910.0" y="1299" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">S</text>
+<text x="1910.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">1 bit</text>
+<rect x="1928" y="1280" width="96" height="28" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="1976.0" y="1299" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">E E E E</text>
+<text x="1976.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">4 bits</text>
+<rect x="2024" y="1280" width="72" height="28" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="2060.0" y="1299" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">M M M</text>
+<text x="2060.0" y="1322" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="500" text-anchor="middle" fill="#475569">3 bits</text>
+<text x="2112" y="1298" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="start" fill="#0f172a">value = (−1)^S × 1.MMM × 2^(E − bias)</text>
+<text x="1892" y="1346" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">• bias: 6-bit, from rs2[5:0] at issue</text>
+<text x="1892" y="1362" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">• round to nearest, ties to even (mul &amp; add)</text>
+<text x="1892" y="1378" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">• saturate on overflow · flush-to-zero on underflow</text>
+<text x="1892" y="1394" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">• E = 0000 encodes zero (no subnormals)</text>
+<rect x="20" y="1072" width="860" height="170" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+<text x="38" y="1100" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#0f172a">Basys 3 Board Interface</text>
+<text x="866" y="1100" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="500" text-anchor="end" fill="#64748b">top.v</text>
+<rect x="40" y="1118" width="92" height="50" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="86.0" y="1139" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">BTNC</text>
+<text x="86.0" y="1156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">button</text>
+<polyline points="132,1143 154,1143" fill="none" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<rect x="156" y="1118" width="150" height="50" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="231.0" y="1139" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">Debouncer</text>
+<text x="231.0" y="1156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">~10 ms @ 100 MHz</text>
+<polyline points="306,1143 328,1143" fill="none" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<rect x="330" y="1118" width="140" height="50" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="400.0" y="1139" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f172a">Single Pulser</text>
+<text x="400.0" y="1156" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle" fill="#475569">1-clock pulse</text>
+<polyline points="470,1143 504,1143" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-ctrl)"/>
+<text x="510" y="1139" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="800" text-anchor="start" fill="#ea580c">cycle_en</text>
+<text x="510" y="1157" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">clock enable on every register:</text>
+<text x="510" y="1172" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#475569">one press = one pipeline cycle</text>
+<text x="40" y="1198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#0f172a">SW1</text>
+<text x="84" y="1198" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">reset (high = hold in reset)</text>
+<text x="40" y="1218" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#0f172a">SW0</text>
+<text x="84" y="1218" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">show upper / lower 16 bits</text>
+<text x="420" y="1198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#0f172a">7-seg</text>
+<text x="500" y="1198" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">writeback value in hex (blank if no write)</text>
+<text x="420" y="1215" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#0f172a">LD4–LD0</text>
+<text x="500" y="1215" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">destination register rd</text>
+<text x="420" y="1232" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="start" fill="#0f172a">LD15</text>
+<text x="500" y="1232" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#475569">register written this cycle</text>
+<rect x="20" y="1258" width="860" height="166" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="1286" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#0f172a">Legend</text>
+<polyline points="40,1314 86,1314" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-data)"/>
+<text x="98" y="1318" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Datapath</text>
+<polyline points="320,1314 366,1314" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ah-ctrl)"/>
+<text x="378" y="1318" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Control / stall / flush</text>
+<polyline points="600,1314 646,1314" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-wb)"/>
+<text x="658" y="1318" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Register writeback</text>
+<polyline points="40,1342 86,1342" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-redir)"/>
+<text x="98" y="1346" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Branch / jump redirect</text>
+<polyline points="320,1342 366,1342" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-acc)"/>
+<text x="378" y="1346" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">MATMUL accelerator</text>
+<polyline points="600,1342 646,1342" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ah-valid)"/>
+<text x="658" y="1346" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">valid bit (bubble = 0)</text>
+<rect x="40" y="1380" width="26" height="18" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.3"/>
+<text x="76" y="1394" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Pipeline register</text>
+<rect x="250" y="1380" width="26" height="18" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="286" y="1394" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Combinational logic</text>
+<rect x="460" y="1380" width="26" height="18" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="496" y="1394" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Memory</text>
+<rect x="670" y="1380" width="26" height="18" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+<text x="706" y="1394" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#0f172a">Hazard / control</text>
+</svg>
